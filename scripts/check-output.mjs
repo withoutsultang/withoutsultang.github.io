@@ -66,7 +66,8 @@ for (const project of projects) {
   assert.equal(detail('h1').text().trim(), project.name);
   assert.deepEqual(detail('.contribution-list li').map((_, el) => detail(el).text().trim()).get(), project.personalContribution);
   assert.equal(detail('#outcome-title + p').text().trim(), project.teamOutcome);
-  assert.ok(detail('.verification-note p > span').text().trim(), `${route} needs a verification boundary`);
+  assert.ok(project.timeBoundary?.trim(), `${route} needs a timeBoundary in the project data`);
+  assert.equal(detail('.verification-note p > span').text(), project.timeBoundary, `${route} verification note differs from timeBoundary`);
   const actualEvidence = detail('.source-list a').map((_, el) => detail(el).attr('href')).get();
   assert.deepEqual(actualEvidence, project.evidence.map(({ url }) => url), `${route} evidence differs from seed data`);
 }
